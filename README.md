@@ -157,4 +157,4 @@ These are tracked for future versions.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Copyright © 2026 Vaishnavi Iyer. All rights reserved. Source shared for portfolio and evaluation purposes — see [LICENSE](LICENSE).
