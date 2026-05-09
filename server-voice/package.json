@@ -1,0 +1,19 @@
+{
+  "name": "pantryhub-voice-proxy",
+  "version": "1.0.0",
+  "description": "WebSocket proxy from iOS app to Vertex AI Live API",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.48.0",
+    "express": "^4.21.2",
+    "jose": "^5.9.6",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

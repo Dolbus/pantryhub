@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PantryHub — Design System</title>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+<style>
+:root {
+  /* === PANTRYHUB DESIGN TOKENS === */
+  /* Art direction: Mood-driven kitchen companion
+     Inspired by: Morandi (base), Cézanne (normal), Bonnard (tired), Matisse (cooking)
+     Palette: Warm earthy neutrals + sage accent + terracotta warnings
+     Typography: Zodiak (display/headings) + Satoshi (body/UI)
+     Density: Balanced — generous for recipe cards, tighter for inventory */
+
+  /* Type Scale */
+  --text-xs:   clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+
+  /* Spacing */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem;
+  --s5: 1.25rem; --s6: 1.5rem; --s8: 2rem; --s10: 2.5rem;
+  --s12: 3rem; --s16: 4rem; --s20: 5rem;
+
+  /* Radius */
+  --r-sm: 0.375rem; --r-md: 0.5rem; --r-lg: 0.75rem;
+  --r-xl: 1rem; --r-2xl: 1.5rem; --r-full: 9999px;
+
+  /* Fonts */
+  --font-display: 'Zodiak', 'Georgia', serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+
+  /* Transitions */
+  --ease: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ========== LIGHT MODE ========== */
+  /* Morandi Base Surfaces */
+  --bg:            #F5F1EA;
+  --surface:       #FAF8F3;
+  --surface-2:     #FDFCF9;
+  --surface-off:   #EDE8DF;
+  --surface-off-2: #E4DDD2;
+  --surface-dyn:   #D8D1C5;
+  --divider:       #CFC8BB;
+  --border:        #C4BDB0;
+
+  /* Text */
+  --text:          #2D2318;
+  --text-muted:    #7A6E62;
+  --text-faint:    #B5AFA0;
+  --text-inverse:  #FAF8F3;
+
+  /* Primary: Matisse Sage */
+  --primary:       #4A7C59;
+  --primary-hover: #3A6347;
+  --primary-act:   #2C4E38;
+  --primary-hi:    #D4E8DB;
+
+  /* Accent: Terracotta (warnings, expiry) */
+  --accent:        #C46B3A;
+  --accent-hover:  #A85A2E;
+  --accent-hi:     #F0DDD0;
+
+  /* Mood: Normal (Cézanne golden) */
+  --mood-normal:   #D4874A;
+  --mood-normal-bg:#FBF3E8;
+  --mood-normal-hi:#F5E5CC;
+
+  /* Mood: Tired (Bonnard amber) */
+  --mood-tired:    #C17B4A;
+  --mood-tired-bg: #FFF6E8;
+  --mood-tired-hi: #F2E0C0;
+
+  /* Mood: Cooking (Matisse bold) */
+  --mood-cooking:  #4A7C59;
+  --mood-cooking-bg:#EBF4EE;
+  --mood-cooking-hi:#C8E0D0;
+
+  /* Semantic */
+  --success:       #4A7C59;
+  --warning:       #C17B4A;
+  --error:         #B04040;
+  --info:          #4A6E8A;
+
+  /* Shadows */
+  --sh-sm: 0 1px 3px oklch(0.2 0.02 60 / 0.08);
+  --sh-md: 0 4px 14px oklch(0.2 0.02 60 / 0.10);
+  --sh-lg: 0 12px 36px oklch(0.2 0.02 60 / 0.14);
+}
+
+[data-theme="dark"] {
+  --bg:            #1A1712;
+  --surface:       #201E19;
+  --surface-2:     #252320;
+  --surface-off:   #1E1C17;
+  --surface-off-2: #232118;
+  --surface-dyn:   #2E2B24;
+  --divider:       #2A2720;
+  --border:        #3A362D;
+  --text:          #E8E0D0;
+  --text-muted:    #8A8070;
+  --text-faint:    #5A5448;
+  --text-inverse:  #1A1712;
+  --primary:       #7AAF8A;
+  --primary-hover: #5A9470;
+  --primary-act:   #3D7A56;
+  --primary-hi:    #1E3828;
+  --accent:        #E8905A;
+  --accent-hover:  #CC7844;
+  --accent-hi:     #3A2418;
+  --mood-normal:   #E8A06A;
+  --mood-normal-bg:#2A1E10;
+  --mood-normal-hi:#3A2818;
+  --mood-tired:    #D8946A;
+  --mood-tired-bg: #261A0E;
+  --mood-tired-hi: #342214;
+  --mood-cooking:  #7AAF8A;
+  --mood-cooking-bg:#0E1E14;
+  --mood-cooking-hi:#162A1E;
+  --sh-sm: 0 1px 3px oklch(0 0 0 / 0.25);
+  --sh-md: 0 4px 14px oklch(0 0 0 / 0.35);
+  --sh-lg: 0 12px 36px oklch(0 0 0 / 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+
+/* Layout */
+.page { max-width: 1320px; margin: 0 auto; padding: var(--s8) var(--s6); }
+.section { margin-bottom: var(--s16); }
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--s6);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.section-label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  background: var(--surface-off);
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+.header {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: var(--s8);
+  margin-bottom: var(--s16);
+  align-items: start;
+}
+.brand-block {
+  padding: var(--s8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2xl);
+  box-shadow: var(--sh-sm);
+}
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.logo-icon {
+  width: 48px; height: 48px;
+  background: var(--primary);
+  border-radius: var(--r-lg);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.brand-tagline {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--s6);
+}
+.brand-desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--divider);
+  padding-top: var(--s4);
+}
+.brand-desc strong { color: var(--text); font-weight: 500; }
+
+.header-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+.meta-card {
+  padding: var(--s5) var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-sm);
+}
+.meta-card-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s2);
+  font-weight: 600;
+}
+.meta-card-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--text);
+}
+.meta-card-sub { font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--s1); }
+
+/* SECTION 1: Colour Palette */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--s3);
+}
+.swatch-group { margin-bottom: var(--s6); }
+.swatch-group-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: var(--s3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.swatch {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-sm);
+}
+.swatch-color {
+  height: 64px;
+  width: 100%;
+}
+.swatch-info {
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+}
+.swatch-name { font-size: 11px; font-weight: 600; color: var(--text); }
+.swatch-hex { font-size: 10px; color: var(--text-muted); font-family: monospace; }
+
+/* SECTION 2: Typography */
+.type-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s8);
+}
+.type-block {
+  padding: var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-sm);
+}
+.type-font-name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+  line-height: 1.1;
+}
+.type-font-name.display { font-family: var(--font-display); }
+.type-font-name.body { font-family: var(--font-body); }
+.type-descriptor {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s5);
+  font-weight: 600;
+}
+.type-specimen { margin-top: var(--s5); border-top: 1px solid var(--divider); padding-top: var(--s5); }
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--divider);
+}
+.type-row:last-child { border-bottom: none; }
+.type-label { font-size: 10px; color: var(--text-faint); font-family: monospace; width: 80px; flex-shrink: 0; }
+.type-sample { color: var(--text); line-height: 1.2; }
+
+/* SECTION 3: Mood Palette */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s4);
+}
+.mood-card {
+  padding: var(--s6);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--ease), box-shadow var(--ease);
+  cursor: pointer;
+}
+.mood-card:hover { transform: translateY(-3px); box-shadow: var(--sh-lg); }
+.mood-card.normal { background: var(--mood-normal-bg); border-color: var(--mood-normal-hi); }
+.mood-card.tired { background: var(--mood-tired-bg); border-color: var(--mood-tired-hi); }
+.mood-card.cooking { background: var(--mood-cooking-bg); border-color: var(--mood-cooking-hi); }
+.mood-emoji { font-size: 2.5rem; margin-bottom: var(--s3); }
+.mood-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+}
+.mood-card.normal .mood-title { color: var(--mood-normal); }
+.mood-card.tired .mood-title { color: var(--mood-tired); }
+.mood-card.cooking .mood-title { color: var(--mood-cooking); }
+.mood-desc { font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--s5); }
+.mood-swatches { display: flex; gap: var(--s2); }
+.mood-dot {
+  width: 28px; height: 28px;
+  border-radius: var(--r-full);
+  border: 2px solid rgba(255,255,255,0.5);
+  box-shadow: var(--sh-sm);
+}
+.mood-artist {
+  position: absolute;
+  bottom: var(--s3);
+  right: var(--s4);
+  font-size: 10px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* SECTION 4: UI Components */
+.components-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--s4);
+}
+.comp-block {
+  padding: var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-sm);
+}
+.comp-block-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--s5);
+}
+
+/* Buttons */
+.btn-row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s5);
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: 1.5px solid transparent;
+  transition: all var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--primary-hi); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.btn-ghost:hover { background: var(--surface-off); color: var(--text); }
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-sm { padding: var(--s1) var(--s3); font-size: var(--text-xs); }
+
+/* Inputs */
+.input-wrap { position: relative; }
+.input-label { font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); margin-bottom: var(--s2); display: block; }
+.input {
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  font-size: var(--text-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: border-color var(--ease), box-shadow var(--ease);
+  outline: none;
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-hi); }
+.input::placeholder { color: var(--text-faint); }
+.input-gap { margin-bottom: var(--s4); }
+
+/* Badges */
+.badge-row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 3px var(--s3);
+  border-radius: var(--r-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.badge-sage { background: var(--primary-hi); color: var(--primary); }
+.badge-terra { background: var(--accent-hi); color: var(--accent); }
+.badge-amber { background: var(--mood-tired-hi); color: var(--mood-tired); }
+.badge-gold { background: #F5EDD0; color: #9A7820; }
+.badge-neutral { background: var(--surface-off); color: var(--text-muted); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Cards */
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.recipe-card:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
+.recipe-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: var(--surface-off);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.recipe-img-placeholder {
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(135deg, var(--surface-off) 0%, var(--surface-dyn) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  font-size: 2rem;
+}
+.recipe-body { padding: var(--s4); }
+.recipe-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--s2);
+  line-height: 1.3;
+}
+.recipe-meta { display: flex; gap: var(--s3); align-items: center; font-size: var(--text-xs); color: var(--text-muted); }
+.recipe-actions { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--divider); }
+
+/* Pantry item row */
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: var(--s2);
+  transition: background var(--ease);
+}
+.item-row:hover { background: var(--surface-off); }
+.item-icon {
+  width: 36px; height: 36px;
+  background: var(--surface-off);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-size: var(--text-sm); font-weight: 600; color: var(--text); }
+.item-detail { font-size: var(--text-xs); color: var(--text-muted); margin-top: 1px; }
+.item-expiry { font-size: var(--text-xs); font-weight: 600; }
+.item-expiry.ok { color: var(--success); }
+.item-expiry.warn { color: var(--warning); }
+.item-expiry.danger { color: var(--error); }
+
+/* Navigation */
+.nav-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--s2);
+  display: flex;
+  gap: var(--s1);
+  box-shadow: var(--sh-sm);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-lg);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--ease);
+  text-align: center;
+}
+.nav-item:hover { background: var(--surface-off); color: var(--text); }
+.nav-item.active { background: var(--primary-hi); color: var(--primary); }
+.nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* SECTION 5: Icons */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--s3);
+}
+.icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  transition: all var(--ease);
+  cursor: default;
+}
+.icon-cell:hover { background: var(--primary-hi); border-color: var(--primary); }
+.icon-cell svg { width: 22px; height: 22px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--ease); }
+.icon-cell:hover svg { stroke: var(--primary); }
+.icon-name { font-size: 9px; color: var(--text-faint); text-align: center; font-family: monospace; }
+
+/* SECTION 6: Layout / Spacing */
+.spacing-grid {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-end;
+}
+.spacing-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+.spacing-vis {
+  background: var(--primary-hi);
+  border: 1px solid var(--primary);
+  border-radius: var(--r-sm);
+  width: 48px;
+}
+.spacing-label { font-size: 9px; color: var(--text-muted); font-family: monospace; text-align: center; }
+
+/* SECTION 7: Artist Refs */
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s4);
+}
+.artist-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+}
+.artist-color-strip {
+  height: 72px;
+  display: flex;
+}
+.artist-color-strip div { flex: 1; }
+.artist-info { padding: var(--s4); }
+.artist-name {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.artist-role { font-size: var(--text-xs); color: var(--text-muted); }
+
+/* Theme Toggle */
+.theme-toggle {
+  position: fixed;
+  top: var(--s6);
+  right: var(--s6);
+  width: 42px; height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  box-shadow: var(--sh-md);
+  transition: all var(--ease);
+  z-index: 100;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--surface-off); color: var(--text); }
+.theme-toggle svg { width: 18px; height: 18px; }
+
+/* Color strip bottom */
+.color-footer {
+  height: 10px;
+  display: flex;
+  margin-top: var(--s16);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.color-footer div { flex: 1; }
+
+/* Section header row */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s5);
+}
+.section-title-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--s3);
+}
+
+/* Two column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s4); }
+
+/* Divider */
+hr.ds { border: none; border-top: 1px solid var(--divider); margin: var(--s12) 0; }
+
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+  </svg>
+</button>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-block">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M3 12h18M3 18h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+            <rect x="5" y="12" width="4" height="6" rx="1"/>
+            <rect x="10" y="12" width="4" height="6" rx="1"/>
+            <rect x="15" y="12" width="4" height="6" rx="1"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">PantryHub</div>
+        </div>
+      </div>
+      <div class="brand-tagline">Mood-driven kitchen intelligence</div>
+      <div class="brand-desc">
+        A design system inspired by <strong>fine art still life painters</strong> — Morandi's calm, Bonnard's warmth, Matisse's boldness, Cézanne's structure. Built for a kitchen app that responds to how you <strong>feel</strong>, not just what you have.
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="meta-card">
+        <div class="meta-card-label">Display Font</div>
+        <div class="meta-card-value" style="font-family:var(--font-display)">Zodiak</div>
+        <div class="meta-card-sub">Serif · Headings & Recipe Titles</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-label">Body Font</div>
+        <div class="meta-card-value">Satoshi</div>
+        <div class="meta-card-sub">Geometric Sans · UI & Labels</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-label">Grid Base</div>
+        <div class="meta-card-value">4px</div>
+        <div class="meta-card-sub">All spacing multiples of 4</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-card-label">Primary Accent</div>
+        <div class="meta-card-value" style="color:var(--primary)">Sage #4A7C59</div>
+        <div class="meta-card-sub">Matisse-inspired kitchen green</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01: COLOUR PALETTE -->
+  <div class="section">
+    <div class="section-label"><span>01</span> Colour Palette</div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-label">Base Surfaces — Morandi (Dusty Neutrals)</div>
+      <div class="palette-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#F5F1EA"></div><div class="swatch-info"><div class="swatch-name">BG</div><div class="swatch-hex">#F5F1EA</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FAF8F3"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#FAF8F3</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#EDE8DF"></div><div class="swatch-info"><div class="swatch-name">Offset</div><div class="swatch-hex">#EDE8DF</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#D8D1C5"></div><div class="swatch-info"><div class="swatch-name">Dynamic</div><div class="swatch-hex">#D8D1C5</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#CFC8BB"></div><div class="swatch-info"><div class="swatch-name">Divider</div><div class="swatch-hex">#CFC8BB</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C4BDB0"></div><div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">#C4BDB0</div></div></div>
+      </div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-label">Text</div>
+      <div class="palette-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#2D2318"></div><div class="swatch-info"><div class="swatch-name">Text</div><div class="swatch-hex">#2D2318</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#7A6E62"></div><div class="swatch-info"><div class="swatch-name">Muted</div><div class="swatch-hex">#7A6E62</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B5AFA0"></div><div class="swatch-info"><div class="swatch-name">Faint</div><div class="swatch-hex">#B5AFA0</div></div></div>
+      </div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-label">Primary & Accent</div>
+      <div class="palette-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#4A7C59"></div><div class="swatch-info"><div class="swatch-name">Sage</div><div class="swatch-hex">#4A7C59</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#3A6347"></div><div class="swatch-info"><div class="swatch-name">Sage Dark</div><div class="swatch-hex">#3A6347</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#D4E8DB"></div><div class="swatch-info"><div class="swatch-name">Sage Light</div><div class="swatch-hex">#D4E8DB</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C46B3A"></div><div class="swatch-info"><div class="swatch-name">Terra</div><div class="swatch-hex">#C46B3A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F0DDD0"></div><div class="swatch-info"><div class="swatch-name">Terra Light</div><div class="swatch-hex">#F0DDD0</div></div></div>
+      </div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-label">Mood Palette</div>
+      <div class="palette-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#D4874A"></div><div class="swatch-info"><div class="swatch-name">Normal</div><div class="swatch-hex">#D4874A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FBF3E8"></div><div class="swatch-info"><div class="swatch-name">Normal BG</div><div class="swatch-hex">#FBF3E8</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C17B4A"></div><div class="swatch-info"><div class="swatch-name">Tired</div><div class="swatch-hex">#C17B4A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFF6E8"></div><div class="swatch-info"><div class="swatch-name">Tired BG</div><div class="swatch-hex">#FFF6E8</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4A7C59"></div><div class="swatch-info"><div class="swatch-name">Cooking</div><div class="swatch-hex">#4A7C59</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#EBF4EE"></div><div class="swatch-info"><div class="swatch-name">Cooking BG</div><div class="swatch-hex">#EBF4EE</div></div></div>
+      </div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-label">Semantic</div>
+      <div class="palette-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#4A7C59"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#4A7C59</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C17B4A"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#C17B4A</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B04040"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#B04040</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4A6E8A"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#4A6E8A</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 02: TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-label"><span>02</span> Typography</div>
+    <div class="type-section">
+      <div class="type-block">
+        <div class="type-font-name display">Zodiak</div>
+        <div class="type-descriptor">Display · Editorial Serif · Recipe Titles</div>
+        <p style="font-size:var(--text-sm);color:var(--text-muted);line-height:1.6">An elegant editorial serif with warmth and personality. Used for everything the user <em>reads</em> — recipe names, mood greetings, section headings at 18px+.</p>
+        <div class="type-specimen">
+          <div class="type-row">
+            <span class="type-label">--text-xl</span>
+            <span class="type-sample" style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700">Spaghetti al Pomodoro</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">--text-lg</span>
+            <span class="type-sample" style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:500">What are you feeling tonight?</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">--text-base</span>
+            <span class="type-sample" style="font-family:var(--font-display);font-size:var(--text-base)">Rustic Tomato Bread Soup</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-block">
+        <div class="type-font-name body">Satoshi</div>
+        <div class="type-descriptor">Body · Geometric Sans · UI & Labels</div>
+        <p style="font-size:var(--text-sm);color:var(--text-muted);line-height:1.6">A clean geometric sans that reads beautifully at small sizes. Used for everything the user <em>acts on</em> — buttons, labels, navigation, ingredient lists.</p>
+        <div class="type-specimen">
+          <div class="type-row">
+            <span class="type-label">600 lg</span>
+            <span class="type-sample" style="font-size:var(--text-lg);font-weight:600">Your Pantry</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">400 base</span>
+            <span class="type-sample" style="font-size:var(--text-base)">Add ingredients, track expiry, cook with what you have.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">600 sm</span>
+            <span class="type-sample" style="font-size:var(--text-sm);font-weight:600">Save Recipe</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">500 xs</span>
+            <span class="type-sample" style="font-size:var(--text-xs);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">Expires in 3 days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 03: MOOD STATES -->
+  <div class="section">
+    <div class="section-label"><span>03</span> Mood States</div>
+    <div class="mood-grid">
+      <div class="mood-card normal">
+        <div class="mood-emoji">😊</div>
+        <div class="mood-title">Normal</div>
+        <div class="mood-desc">Balanced and open. Cézanne's structured golden energy — curious, awake, ready to explore anything.</div>
+        <div class="mood-swatches">
+          <div class="mood-dot" style="background:#D4874A"></div>
+          <div class="mood-dot" style="background:#C9A96B"></div>
+          <div class="mood-dot" style="background:#4A7C59"></div>
+          <div class="mood-dot" style="background:#FBF3E8"></div>
+        </div>
+        <div class="mood-artist">→ Cézanne</div>
+      </div>
+      <div class="mood-card tired">
+        <div class="mood-emoji">😴</div>
+        <div class="mood-title">Tired</div>
+        <div class="mood-desc">Low energy, wants comfort. Bonnard's honey-amber candlelight — warm, unhurried, easy on the eyes.</div>
+        <div class="mood-swatches">
+          <div class="mood-dot" style="background:#C17B4A"></div>
+          <div class="mood-dot" style="background:#F2C97A"></div>
+          <div class="mood-dot" style="background:#E8B86D"></div>
+          <div class="mood-dot" style="background:#FFF6E8"></div>
+        </div>
+        <div class="mood-artist">→ Bonnard</div>
+      </div>
+      <div class="mood-card cooking">
+        <div class="mood-emoji">🍳</div>
+        <div class="mood-title">Cooking</div>
+        <div class="mood-desc">Energized and in the zone. Matisse's bold flat colour — confident, joyful, maximum appetite.</div>
+        <div class="mood-swatches">
+          <div class="mood-dot" style="background:#4A7C59"></div>
+          <div class="mood-dot" style="background:#2C5F4A"></div>
+          <div class="mood-dot" style="background:#C44B3A"></div>
+          <div class="mood-dot" style="background:#EBF4EE"></div>
+        </div>
+        <div class="mood-artist">→ Matisse</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 04: UI COMPONENTS -->
+  <div class="section">
+    <div class="section-label"><span>04</span> UI Components</div>
+    <div class="components-grid">
+
+      <!-- Buttons -->
+      <div class="comp-block">
+        <div class="comp-block-title">Buttons</div>
+        <div class="btn-row" style="margin-bottom:var(--s4)">
+          <button class="btn btn-primary">Save Recipe</button>
+          <button class="btn btn-secondary">Add Item</button>
+          <button class="btn btn-ghost">Cancel</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Start Cooking
+          </button>
+          <button class="btn btn-secondary btn-sm">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Saved
+          </button>
+          <button class="btn btn-danger btn-sm">Delete</button>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="comp-block">
+        <div class="comp-block-title">Inputs</div>
+        <div class="input-gap">
+          <label class="input-label">Search pantry</label>
+          <input class="input" type="text" placeholder="e.g. tomatoes, flour…">
+        </div>
+        <div class="input-gap">
+          <label class="input-label">Add item</label>
+          <input class="input" type="text" placeholder="Item name" value="Olive Oil">
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="comp-block">
+        <div class="comp-block-title">Chips / Badges</div>
+        <div class="badge-row" style="margin-bottom:var(--s3)">
+          <span class="badge badge-sage"><span class="badge-dot"></span>Fresh</span>
+          <span class="badge badge-terra"><span class="badge-dot"></span>Expiring</span>
+          <span class="badge badge-amber">Quick</span>
+          <span class="badge badge-gold">⭐ Saved</span>
+          <span class="badge badge-neutral">30 min</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-sage">✦ AI Pick</span>
+          <span class="badge badge-neutral">Vegetarian</span>
+          <span class="badge badge-terra">⚠ 1 day left</span>
+        </div>
+      </div>
+
+      <!-- Recipe Cards -->
+      <div class="comp-block" style="grid-column: span 2">
+        <div class="comp-block-title">Recipe Cards</div>
+        <div class="three-col">
+          <div class="recipe-card">
+            <div class="recipe-img-placeholder" style="background:linear-gradient(135deg,#F0DDD0,#EDE8DF)">🍅</div>
+            <div class="recipe-body">
+              <div class="recipe-title">Rustic Tomato Soup</div>
+              <div class="recipe-meta">
+                <span>⏱ 25 min</span>
+                <span class="badge badge-sage" style="font-size:9px">Easy</span>
+              </div>
+              <div class="recipe-actions">
+                <span class="badge badge-neutral">3 ingredients</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="recipe-card">
+            <div class="recipe-img-placeholder" style="background:linear-gradient(135deg,#D4E8DB,#EBF4EE)">🥗</div>
+            <div class="recipe-body">
+              <div class="recipe-title">Herb Grain Bowl</div>
+              <div class="recipe-meta">
+                <span>⏱ 15 min</span>
+                <span class="badge badge-sage" style="font-size:9px">✦ AI Pick</span>
+              </div>
+              <div class="recipe-actions">
+                <span class="badge badge-neutral">5 ingredients</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" fill="var(--primary-hi)"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="recipe-card">
+            <div class="recipe-img-placeholder" style="background:linear-gradient(135deg,#FFF6E8,#F2E0C0)">🍝</div>
+            <div class="recipe-body">
+              <div class="recipe-title">Pasta Aglio e Olio</div>
+              <div class="recipe-meta">
+                <span>⏱ 20 min</span>
+                <span class="badge badge-amber" style="font-size:9px">Comfort</span>
+              </div>
+              <div class="recipe-actions">
+                <span class="badge badge-neutral">4 ingredients</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantry Items -->
+      <div class="comp-block">
+        <div class="comp-block-title">Pantry Items</div>
+        <div class="item-row">
+          <div class="item-icon">🫒</div>
+          <div class="item-info">
+            <div class="item-name">Olive Oil</div>
+            <div class="item-detail">500ml · Pantry shelf</div>
+          </div>
+          <span class="item-expiry ok">✓ Good</span>
+        </div>
+        <div class="item-row">
+          <div class="item-icon">🧅</div>
+          <div class="item-info">
+            <div class="item-name">Red Onions</div>
+            <div class="item-detail">3 units · Fridge</div>
+          </div>
+          <span class="item-expiry warn">⚠ 2 days</span>
+        </div>
+        <div class="item-row">
+          <div class="item-icon">🥩</div>
+          <div class="item-info">
+            <div class="item-name">Chicken Breast</div>
+            <div class="item-detail">400g · Fridge</div>
+          </div>
+          <span class="item-expiry danger">! Today</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 05: NAVIGATION -->
+  <div class="section">
+    <div class="section-label"><span>05</span> Navigation</div>
+    <div style="max-width:440px">
+      <div class="nav-bar">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Home
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          Recipes
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Pantry
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shop
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Saved
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 06: ICONOGRAPHY -->
+  <div class="section">
+    <div class="section-label"><span>06</span> Iconography — Lucide Icons</div>
+    <div class="icon-grid">
+      <!-- Core App Icons -->
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="icon-name">home</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="icon-name">layout-grid</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        <span class="icon-name">shopping-bag</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-name">bookmark</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span class="icon-name">search</span>
+      </div>
+      <!-- Mood Icons -->
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="icon-name">sun (normal)</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="icon-name">moon (tired)</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span class="icon-name">flame (cooking)</span>
+      </div>
+      <!-- Food / Kitchen -->
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <span class="icon-name">coffee</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+        <span class="icon-name">utensils</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="icon-name">shield (fresh)</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="icon-name">alert-triangle</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span class="icon-name">alert-circle</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="icon-name">check</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="icon-name">clock</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="icon-name">plus</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="icon-name">heart</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="icon-name">sparkles</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 07: SPACING -->
+  <div class="section">
+    <div class="section-label"><span>07</span> Layout & Spacing — 4px Base Grid</div>
+    <div style="padding:var(--s6);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-sm)">
+      <div class="spacing-grid">
+        <div class="spacing-bar"><div class="spacing-vis" style="height:4px"></div><div class="spacing-label">s1<br>4px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:8px"></div><div class="spacing-label">s2<br>8px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:12px"></div><div class="spacing-label">s3<br>12px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:16px"></div><div class="spacing-label">s4<br>16px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:20px"></div><div class="spacing-label">s5<br>20px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:24px"></div><div class="spacing-label">s6<br>24px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:32px"></div><div class="spacing-label">s8<br>32px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:40px"></div><div class="spacing-label">s10<br>40px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:48px"></div><div class="spacing-label">s12<br>48px</div></div>
+        <div class="spacing-bar"><div class="spacing-vis" style="height:64px"></div><div class="spacing-label">s16<br>64px</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="ds">
+
+  <!-- 08: ARTIST REFERENCES -->
+  <div class="section">
+    <div class="section-label"><span>08</span> Fine Art References — Design DNA</div>
+    <div class="artist-grid">
+      <div class="artist-card">
+        <div class="artist-color-strip">
+          <div style="background:#E8E0D0"></div>
+          <div style="background:#B5AFA0"></div>
+          <div style="background:#7A8B72"></div>
+          <div style="background:#C4B99A"></div>
+          <div style="background:#D4CFC4"></div>
+        </div>
+        <div class="artist-info">
+          <div class="artist-name">Giorgio Morandi</div>
+          <div class="artist-role">Base surfaces · Pantry calm</div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-color-strip">
+          <div style="background:#D4874A"></div>
+          <div style="background:#6B8E5E"></div>
+          <div style="background:#C9A96B"></div>
+          <div style="background:#3D5A7A"></div>
+          <div style="background:#E8D4B0"></div>
+        </div>
+        <div class="artist-info">
+          <div class="artist-name">Paul Cézanne</div>
+          <div class="artist-role">Normal mood · Structure & depth</div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-color-strip">
+          <div style="background:#F2C97A"></div>
+          <div style="background:#E8B86D"></div>
+          <div style="background:#C17B4A"></div>
+          <div style="background:#F7EDD8"></div>
+          <div style="background:#DDB880"></div>
+        </div>
+        <div class="artist-info">
+          <div class="artist-name">Pierre Bonnard</div>
+          <div class="artist-role">Tired mood · Amber glow</div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-color-strip">
+          <div style="background:#4A7C59"></div>
+          <div style="background:#C44B3A"></div>
+          <div style="background:#E8C445"></div>
+          <div style="background:#2C5F4A"></div>
+          <div style="background:#EBF4EE"></div>
+        </div>
+        <div class="artist-info">
+          <div class="artist-name">Henri Matisse</div>
+          <div class="artist-role">Cooking mood · Bold & joyful</div>
+        </div>
+      </div>
+      <div class="artist-card">
+        <div class="artist-color-strip">
+          <div style="background:#F9F0E3"></div>
+          <div style="background:#F2A65A"></div>
+          <div style="background:#E87070"></div>
+          <div style="background:#B8D4A8"></div>
+          <div style="background:#F5D4A8"></div>
+        </div>
+        <div class="artist-info">
+          <div class="artist-name">Wayne Thiebaud</div>
+          <div class="artist-role">Recipe cards · Food as character</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer color stripe -->
+  <div class="color-footer">
+    <div style="background:#4A7C59"></div>
+    <div style="background:#7A8B72"></div>
+    <div style="background:#C9A96B"></div>
+    <div style="background:#D4874A"></div>
+    <div style="background:#C46B3A"></div>
+    <div style="background:#C17B4A"></div>
+    <div style="background:#F2C97A"></div>
+    <div style="background:#C44B3A"></div>
+    <div style="background:#4A6E8A"></div>
+    <div style="background:#2D2318"></div>
+    <div style="background:#C4BDB0"></div>
+    <div style="background:#F5F1EA"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  if(t) t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+</script>
+</body>
+</html>

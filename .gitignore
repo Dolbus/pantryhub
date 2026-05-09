@@ -1,0 +1,70 @@
+# API keys / secrets — NEVER commit
+**/Secrets.plist
+**/.env
+**/.env.local
+**/.env.production
+*.pem
+*.p12
+*.mobileprovision
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Node / voice proxy
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+
+# Swift Package Manager
+.build/
+Packages/
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Local builds / archives
+build/
+*.xcarchive
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+.claude/
+
+# Coverage / profiling
+*.gcda
+*.gcno
+*.profraw
+
+# Hidden Xcode build dir (we use .DerivedData in this repo)
+.DerivedData/
+
+# Archives / large binary blobs (Google Takeout exports, font zips, etc.)
+*.zip
+
+# Reference / working docs (kept local; not portfolio-facing)
+*.md
+!README.md
+docs/
+
+# Older web prototype + UI components (not part of the iOS app)
+pantry/
+ui/
+
+# Personal screen recordings (if any are added later, they stay local by default)
+screenrecordings/
